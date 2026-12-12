@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#efe8d8" />
+    <script>
+      // Aplicar la preferencia antes de pintar la página evita un destello claro.
+      try {
+        if (localStorage.getItem('memotest-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#19231f';
+        }
+      } catch { /* El juego también funciona sin almacenamiento local. */ }
+    </script>
     <meta name="description" content="Un memotest de objetos curiosos. Encontrá los doce pares, a solas o en compañía, antes de que se termine el tiempo." />
     <title>Memotest · Gabinete de recuerdos</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -13,7 +22,15 @@
       <header class="masthead">
         <a class="brand" href="./" aria-label="Memotest, inicio"><span class="brand-mark" aria-hidden="true">M</span><span>EL GABINETE<br />DE LOS RECUERDOS</span></a>
         <span class="edition">JUEGOS DE SALÓN <span>·</span> Nº 01</span>
-        <button class="text-button" id="help-button" aria-label="Leer las reglas del juego">Cómo jugar <span aria-hidden="true">↗</span></button>
+        <div class="header-actions">
+          <button class="text-button" id="help-button" aria-label="Leer las reglas del juego">Cómo jugar <span aria-hidden="true">↗</span></button>
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Tema oscuro" title="Activar tema oscuro">
+            <span class="theme-switch-thumb" aria-hidden="true">
+              <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+              <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/></svg>
+            </span>
+          </button>
+        </div>
       </header>
 
       <section class="intro" aria-labelledby="title">

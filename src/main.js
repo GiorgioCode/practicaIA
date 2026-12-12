@@ -2,6 +2,25 @@ import './style.css';
 import { objects } from './objects.js';
 
 const $ = (selector) => document.querySelector(selector);
+const themeSwitch = $('#theme-switch');
+
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeSwitch.setAttribute('aria-checked', String(dark));
+  themeSwitch.title = dark ? 'Activar tema claro' : 'Activar tema oscuro';
+  $('meta[name="theme-color"]').content = dark ? '#19231f' : '#efe8d8';
+}
+
+applyTheme(document.documentElement.dataset.theme);
+themeSwitch.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try {
+    localStorage.setItem('memotest-theme', theme);
+  } catch { /* Cambiar el tema no depende del acceso al almacenamiento. */ }
+});
+
 const board = $('#board');
 const totalSeconds = 5 * 60;
 let players = 1;
