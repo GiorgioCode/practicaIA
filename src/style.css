@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#343c31;background:#efe8d8;font-synthesis:none;font-weight:400;--ink:#365347;--line:#c9c2b0;--muted:#777a69;--paper:#f7f2e7}
+*{box-sizing:border-box}
+body{margin:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23827755' opacity='.07' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #aa7545;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.cabinet{height:100vh;height:100svh;max-width:1440px;margin:auto;padding:0 5%;display:grid;grid-template-rows:76px auto minmax(0,1fr) 47px;gap:0}
+.masthead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ink);gap:15px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:9px;font-weight:600;letter-spacing:2px;line-height:1.65}
+.brand-mark{display:grid;place-items:center;width:36px;height:40px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;font:32px 'Cormorant Garamond',Georgia,serif}
+.edition{font-size:9px;letter-spacing:2.5px;color:var(--muted)}
+.edition span{margin:0 12px}
+.text-button{border:0;background:none;padding:9px 0;font-size:11px}
+.text-button span{display:inline-block;margin-left:9px;font-size:17px}
+.intro{text-align:center;padding:23px 0 24px}
+.eyebrow{font-size:9px;font-weight:600;letter-spacing:2.4px;color:var(--muted);margin:0}
+h1{font:500 clamp(32px,4.2vw,62px)/1.08 'Cormorant Garamond',Georgia,serif;margin:9px 0 8px;letter-spacing:-1.7px;color:var(--ink)}
+h1 em{font-weight:400}
+.subtitle{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.game{display:grid;grid-template-rows:51px minmax(0,1fr) 38px;min-height:0;border-top:1px solid var(--line)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.mode-control{display:flex;padding:3px;background:#e4dece;border:1px solid #d4cdbb;border-radius:3px}
+.mode{border:0;border-radius:2px;background:none;color:var(--muted);padding:7px 13px;font-size:10px}
+.mode.active{background:var(--ink);color:#f6f0df;box-shadow:0 1px 3px #24372d20}
+.timer{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:1px;color:var(--ink);display:flex;align-items:center;gap:9px;margin-right:65px}
+.timer>span:first-child{font-size:24px}
+.timer.urgent{color:#9b4934}
+.restart span{margin:0 7px 0 0}
+.play-area{display:grid;grid-template-columns:155px minmax(0,1fr);gap:30px;min-height:0;padding:20px 0}
+.score-panel{border-right:1px solid var(--line);padding:10px 20px 0 0;display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+.score-entry{margin-top:22px;display:grid;grid-template-columns:1fr auto;width:100%;gap:3px;color:var(--muted)}
+.player-label{font-size:11px;align-self:center}
+.score-entry strong{grid-row:span 2;font:500 38px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums}
+.turn-label{font-size:8px;letter-spacing:.5px;visibility:hidden}
+.current{color:var(--ink)}
+.current .turn-label{visibility:visible}
+.turn-label::before{content:'';display:inline-block;width:4px;height:4px;margin-right:4px;border-radius:50%;background:var(--ink);vertical-align:middle}
+.remaining{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);width:100%;display:flex;flex-direction:column;gap:3px}
+.remaining strong{font:400 29px 'Cormorant Garamond',Georgia,serif}
+.remaining span{font-size:9px;color:var(--muted)}
+.side-note{margin-top:auto;color:#979582;padding-top:15px}
+.side-note>span{font-size:23px}
+.side-note p{font:italic 15px/1.5 'Cormorant Garamond',Georgia,serif;margin:8px 0 0}
+.board-frame{container-type:size;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.board{width:min(100cqw,150cqh);height:min(100cqh,66.6667cqw);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(5px,1.2cqw,13px)}
+.card{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:4px;background:transparent;perspective:600px;touch-action:manipulation}
+.card-back,.card-front{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:4px;backface-visibility:hidden;transition:transform .35s ease,opacity .35s ease;box-shadow:0 2px 3px #30362618;overflow:hidden}
+.card-back{color:#b5c3a9;background-color:var(--ink);background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,#d2d7ac0a 4px,#d2d7ac0a 5px);border:1px solid #2d483d}
+.card-back::before{content:'';position:absolute;inset:5px;border:1px solid #a5b29766;border-radius:2px}
+.card-back::after{content:'';position:absolute;inset:8px;border:1px solid #a5b29733}
+.card-seal{width:47%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #a5b29777;transform:rotate(45deg);font:clamp(13px,2.7cqw,34px) Georgia,serif;color:#ced2b8;line-height:1;background:#365347}
+.card-front{transform:rotateY(-180deg);background:var(--paper);border:1px solid #c9c0a8;flex-direction:column;color:#645d43;gap:2%;padding:8%}
+.card-front svg{height:72%;max-width:85%;flex-shrink:1;min-height:0}
+.card-front>span{font:500 clamp(7px,1.15cqw,13px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.5px;line-height:1}
+.card.revealed .card-back{transform:rotateY(180deg)}
+.card.revealed .card-front{transform:rotateY(0)}
+.card.matched{visibility:hidden}
+@media(hover:hover){.card:not(.revealed):hover .card-back{background-color:#456555;transform:translateY(-2px)}.text-button:hover{color:#9c7042}.mode:not(.active):hover{color:var(--ink)}}
+.game-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--muted);font-size:10px}
+.collection{font-size:8px;letter-spacing:1.8px;white-space:nowrap}
+.page-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);color:var(--muted);font-size:8px;letter-spacing:1.8px}
+.footer-ornament{font-size:18px;color:var(--ink)}
+dialog{width:min(460px,calc(100vw - 36px));max-height:calc(100svh - 36px);padding:38px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:3px;box-shadow:0 15px 80px #18261c40}
+dialog::backdrop{background:#213a2c80;backdrop-filter:blur(4px)}
+dialog h2{font:500 34px/1.1 'Cormorant Garamond',Georgia,serif;margin:16px 0}
+dialog p:not(.eyebrow){font-size:13px;line-height:1.8;color:#626655}
+.close-dialog{position:absolute;right:14px;top:9px;background:none;border:0;font-size:25px}
+.primary-button{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);padding:13px 16px;margin-top:24px;font-size:12px}
+.primary-button:hover{background:#496a59}
+.result-ornament{display:block;text-align:center;font-size:40px;margin-top:20px;color:#a38651}
+#result-dialog{text-align:center}
+@media(min-height:900px) and (min-width:701px){.cabinet{grid-template-rows:90px auto minmax(0,1fr) 60px}.intro{padding:36px 0}.play-area{padding:30px 0}}
+@media(max-width:700px){.cabinet{padding:0 5%;grid-template-rows:61px auto minmax(0,1fr) 34px}.brand{font-size:7px;letter-spacing:1.4px;gap:10px}.brand-mark{width:26px;height:30px;font-size:25px}.edition{display:none}.text-button{font-size:10px}.intro{padding:18px 0}h1{font-size:39px;letter-spacing:-1px}.eyebrow{font-size:7px;letter-spacing:1.8px}.subtitle{font-size:10px;max-width:290px;margin:auto}.game{grid-template-rows:49px minmax(0,1fr) 35px}.mode{font-size:9px;padding:6px 9px}.timer{font-size:19px;margin-right:0;gap:4px}.timer>span:first-child{font-size:21px}.restart{font-size:0}.restart span{font-size:23px;margin:0;padding:4px}.play-area{grid-template-columns:minmax(0,1fr);grid-template-rows:37px minmax(0,1fr);gap:10px;padding:6px 0 13px}.score-panel{border:0;padding:0;flex-direction:row;align-items:center;gap:16px}.score-panel>.eyebrow,.side-note,.turn-label{display:none}.score-entry{margin:0;width:auto;display:flex;align-items:baseline;gap:8px}.score-entry strong{font-size:25px}.player-label{font-size:9px}.score-entry.current .player-label::before{content:'•';color:var(--ink);margin-right:4px}.remaining{border:0;margin:0 0 0 auto;padding:0;width:auto;flex-direction:row;align-items:baseline;gap:5px}.remaining strong{font-size:21px}.remaining span{font-size:8px}.board{width:min(100cqw,66.6667cqh);height:min(100cqh,150cqw);grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(4px,2cqw,9px)}.card-seal{font-size:clamp(12px,5cqw,25px)}.card-front>span{font-size:clamp(7px,2.8cqw,12px)}.game-footer{font-size:9px;line-height:1.3}.collection{display:none}.page-footer{font-size:6px;letter-spacing:1px}.footer-ornament{font-size:14px}}
+@media(max-height:600px){.cabinet{grid-template-rows:44px auto minmax(0,1fr) 25px}.intro{padding:8px 0}h1{font-size:30px;margin:3px 0}.subtitle{font-size:9px}.masthead .brand-mark{height:25px;width:24px;font-size:23px}.brand{font-size:7px}.game{grid-template-rows:41px minmax(0,1fr) 26px}.play-area{padding:8px 0;gap:15px}.side-note{display:none}.score-entry{margin-top:12px}.remaining{margin-top:12px;padding-top:10px}.remaining strong{font-size:22px}.score-entry strong{font-size:29px}.game-footer{font-size:9px}.page-footer{font-size:6px}}
+@media(max-height:600px) and (max-width:700px){.play-area{grid-template-rows:26px minmax(0,1fr);gap:5px;padding:3px 0 7px}.score-entry{margin:0}.remaining{margin:0 0 0 auto;padding:0}.remaining strong,.score-entry strong{font-size:20px}.intro .eyebrow{display:none}.subtitle{font-size:9px}}
+@media(max-height:500px) and (min-width:501px){.intro{padding:5px 0}.intro .eyebrow,.subtitle{display:none}.play-area{grid-template-columns:110px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.score-panel{flex-direction:column;align-items:flex-start;gap:10px}.remaining{margin:0}.score-entry{display:flex}.board{width:min(100cqw,150cqh);height:min(100cqh,66.6667cqw);grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}.score-panel>.eyebrow{display:none}.card-front>span{font-size:clamp(6px,1.5cqw,10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
